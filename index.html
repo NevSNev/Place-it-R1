@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Place-it-R1: Unlocking Environment-aware Reasoning Potential of MLLM for Video Object Insertion</title>
+    <title>Place-it-R1 (PhysInsert) — AAAI 2027</title>
+    <meta name="description" content="Place-it-R1 is a video object insertion project. The conference paper, PhysInsert, was accepted to AAAI 2027.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -147,29 +148,32 @@
     <div class="hero-overlay"></div>
 
     <div class="container">
-        <div class="reveal"><div class="hero-badge"><span class="dot"></span></div></div>
-        <h1 class="reveal reveal-delay-1">Place-it-R1: Unlocking <em>Environment-aware Reasoning</em> Potential of MLLM for Video Object Insertion</h1>
-        <p class="subtitle reveal reveal-delay-2">A Think-then-Place paradigm that leverages MLLM chain-of-thought reasoning to orchestrate physically plausible and visually natural video object insertion.</p>
+        <div class="hero-badge"><span class="dot" aria-hidden="true"></span>Accepted to AAAI 2027</div>
+        <h1 class="reveal reveal-delay-1">PhysInsert: Anticipatory Planning and Spatial Preference Optimization for <em>Physics-Verifiable Video Object Insertion</em></h1>
+        <p class="subtitle reveal reveal-delay-2">PhysInsert (formerly Place-it-R1) plans where an object should go and how it should interact with the scene before inserting it into a video.</p>
 
         <div class="authors-section reveal reveal-delay-2">
             <div class="authors-list">
-                <span class="author"><a href="#">Bohai Gu</a><sup>1,2</sup></span>
-                <span class="author"><a href="#">Taiyi Wu</a><sup>2</sup></span>
+                <span class="author"><a href="#">Bohai Gu</a><sup>1,*</sup></span>
+                <span class="author"><a href="#">Taiyi Wu</a><sup>3</sup></span>
                 <span class="author"><a href="#">Dazhao Du</a><sup>1</sup></span>
                 <span class="author"><a href="#">Jian Liu</a><sup>1</sup></span>
-                <span class="author"><a href="#">Shuai Yang</a><sup>3</sup></span>
-                <span class="author"><a href="#">Xiaotong Zhao</a><sup>2</sup></span>
-                <span class="author"><a href="#">Alan Zhao</a><sup>2</sup></span>
-                <span class="author"><a href="#">Song Guo</a><sup>1†</sup></span>
+                <span class="author"><a href="#">Shuai Yang</a><sup>4</sup></span>
+                <span class="author"><a href="#">Xiaotong Zhao</a><sup>3</sup></span>
+                <span class="author"><a href="#">Alan Zhao</a><sup>3</sup></span>
+                <span class="author">Yueyang Yuan<sup>2,*</sup></span>
+                <span class="author">Xiaoyi Pang<sup>1</sup></span>
+                <span class="author">Jie Zhang<sup>1</sup></span>
+                <span class="author"><a href="#">Song Guo</a><sup>1,†</sup></span>
             </div>
-            <div class="affiliations"><span><sup>1</sup>HKUST</span><span><sup>2</sup>Tencent Video</span><span><sup>3</sup>Peking University</span></div>
-            <p class="author-note" style="margin-top:.5rem">† Corresponding author</p>
+            <div class="affiliations"><span><sup>1</sup>HKUST</span><span><sup>2</sup>Wuhan University</span><span><sup>3</sup>AI Technology Center, Tencent Video, Tencent</span><span><sup>4</sup>Peking University</span></div>
+            <p class="author-note" style="margin-top:.5rem">* Equal contribution &nbsp;·&nbsp; † Corresponding author</p>
         </div>
 
         <div class="link-buttons reveal reveal-delay-3">
-            <a href="#" class="link-btn"><i class="fas fa-file-pdf"></i> Paper</a>
+            <a href="https://arxiv.org/pdf/2603.06140" class="link-btn"><i class="fas fa-file-pdf"></i> Paper</a>
             <a href="#" class="link-btn"><i class="fab fa-github"></i> Code</a>
-            <a href="#" class="link-btn"><i class="ai ai-arxiv"></i> arXiv</a>
+            <a href="https://arxiv.org/abs/2603.06140" class="link-btn"><i class="ai ai-arxiv"></i> arXiv</a>
         </div>
     </div>
 </section>
@@ -321,10 +325,11 @@
     <div class="section-header reveal"><div class="line"></div><h2>Citation</h2><div class="line"></div></div>
     <div class="citation-block reveal">
         <button class="copy-btn" onclick="copyBib()"><i class="fas fa-copy"></i> Copy</button>
-        <pre id="bibtex">@misc{gu2026placeitr1,
-    title={Place-it-R1: Unlocking Environment-aware Reasoning Potential of MLLM for Video Object Insertion},
-    author={Bohai Gu and Taiyi Wu and Dazhao Du and Jian Liu and Shuai Yang and Xiaotong Zhao and Alan Zhao and Song Guo},
-    year={2026},
+        <pre id="bibtex">@inproceedings{gu2027physinsert,
+    title={{PhysInsert}: Anticipatory Planning and Spatial Preference Optimization for Physics-Verifiable Video Object Insertion},
+    author={Bohai Gu and Taiyi Wu and Dazhao Du and Jian Liu and Shuai Yang and Xiaotong Zhao and Alan Zhao and Yueyang Yuan and Xiaoyi Pang and Jie Zhang and Song Guo},
+    booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+    year={2027},
     eprint={2603.06140},
     archivePrefix={arXiv},
     primaryClass={cs.CV}
