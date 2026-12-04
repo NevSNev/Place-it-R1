@@ -33,6 +33,10 @@
         .hero{text-align:center}
         .hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;background:var(--accent-glow);border:1px solid var(--border-accent);border-radius:100px;font-size:.8rem;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2rem}
         .hero-badge .dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse-dot 2s ease-in-out infinite}
+        #peer-review{scroll-margin-top:5rem;margin-bottom:2rem}
+        #peer-review .hero-badge{margin-bottom:0}
+        .review-scores{display:flex;flex-wrap:wrap;justify-content:center;gap:.15rem .9rem;margin-top:.6rem;color:var(--text-dim);font-size:.85rem;font-variant-numeric:tabular-nums}
+        .review-scores strong{color:var(--text)}
         @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.3}}
         .hero h1{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:400;line-height:1.18;letter-spacing:-.02em;max-width:950px;margin:0 auto 1.5rem}
         .hero h1 em{font-style:italic;color:var(--accent)}
@@ -111,6 +115,8 @@
         .study-versus{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border)}
         .study-versus h4{font-size:.86rem;font-weight:600;margin-bottom:.85rem;color:var(--text-dim)}
         .citation-block{position:relative;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem 2rem}
+        .citation-block + .citation-block{margin-top:1rem}
+        .citation-block h3{padding-right:4rem;margin-bottom:.65rem;color:var(--text);font-size:1rem}
         .citation-block pre{font-family:var(--font-mono);font-size:.8rem;line-height:1.7;color:var(--text-dim);overflow-x:auto;white-space:pre}
         .copy-btn{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-dim);padding:.4rem .8rem;font-size:.78rem;font-family:var(--font-body);cursor:pointer;transition:all .2s}
         .copy-btn:hover{background:var(--accent-glow);border-color:var(--border-accent);color:var(--accent)}
@@ -148,7 +154,10 @@
     <div class="hero-overlay"></div>
 
     <div class="container">
-        <div class="hero-badge"><span class="dot" aria-hidden="true"></span>Accepted to AAAI 2027</div>
+        <div id="peer-review">
+            <div class="hero-badge"><span class="dot" aria-hidden="true"></span>Accepted to AAAI 2027</div>
+            <p class="review-scores"><span>Final review scores: <strong>7, 7, 6, 6, 5</strong></span><span>Mean: <strong>6.2</strong></span></p>
+        </div>
         <h1 class="reveal reveal-delay-1">PhysInsert: Anticipatory Planning and Spatial Preference Optimization for <em>Physics-Verifiable Video Object Insertion</em></h1>
         <p class="subtitle reveal reveal-delay-2">PhysInsert (formerly Place-it-R1) plans where an object should go and how it should interact with the scene before inserting it into a video.</p>
 
@@ -171,7 +180,7 @@
         </div>
 
         <div class="link-buttons reveal reveal-delay-3">
-            <a href="https://arxiv.org/pdf/2603.06140" class="link-btn"><i class="fas fa-file-pdf"></i> Paper</a>
+            <a href="https://arxiv.org/pdf/2603.06140" class="link-btn"><i class="fas fa-file-pdf"></i> Preprint PDF</a>
             <a href="#" class="link-btn"><i class="fab fa-github"></i> Code</a>
             <a href="https://arxiv.org/abs/2603.06140" class="link-btn"><i class="ai ai-arxiv"></i> arXiv</a>
         </div>
@@ -324,12 +333,22 @@
 <section id="citation"><div class="container">
     <div class="section-header reveal"><div class="line"></div><h2>Citation</h2><div class="line"></div></div>
     <div class="citation-block reveal">
-        <button class="copy-btn" onclick="copyBib()"><i class="fas fa-copy"></i> Copy</button>
+        <h3>PhysInsert · AAAI 2027</h3>
+        <button class="copy-btn" type="button" onclick="copyBib(this)" aria-label="Copy PhysInsert conference citation"><i class="fas fa-copy"></i> Copy</button>
         <pre id="bibtex">@inproceedings{gu2027physinsert,
     title={{PhysInsert}: Anticipatory Planning and Spatial Preference Optimization for Physics-Verifiable Video Object Insertion},
     author={Bohai Gu and Taiyi Wu and Dazhao Du and Jian Liu and Shuai Yang and Xiaotong Zhao and Alan Zhao and Yueyang Yuan and Xiaoyi Pang and Jie Zhang and Song Guo},
     booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
-    year={2027},
+    year={2027}
+}</pre>
+    </div>
+    <div class="citation-block reveal">
+        <h3>Place-it-R1 · arXiv preprint (2026)</h3>
+        <button class="copy-btn" type="button" onclick="copyBib(this)" aria-label="Copy Place-it-R1 preprint citation"><i class="fas fa-copy"></i> Copy</button>
+        <pre id="bibtex-preprint">@misc{gu2026placeitr1,
+    title={Place-it-R1: Unlocking Environment-aware Reasoning Potential of MLLM for Video Object Insertion},
+    author={Bohai Gu and Taiyi Wu and Dazhao Du and Jian Liu and Shuai Yang and Xiaotong Zhao and Alan Zhao and Song Guo},
+    year={2026},
     eprint={2603.06140},
     archivePrefix={arXiv},
     primaryClass={cs.CV}
@@ -342,7 +361,13 @@
 <script>
 const observer=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&e.target.classList.add('visible')})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
-function copyBib(){const t=document.getElementById('bibtex').textContent;navigator.clipboard.writeText(t).then(()=>{const b=document.querySelector('.copy-btn');b.innerHTML='<i class="fas fa-check"></i> Copied!';setTimeout(()=>{b.innerHTML='<i class="fas fa-copy"></i> Copy'},2000)})}
+function copyBib(button){
+    const citation=button.closest('.citation-block').querySelector('pre').textContent;
+    navigator.clipboard.writeText(citation).then(()=>{
+        button.innerHTML='<i class="fas fa-check"></i> Copied!';
+        setTimeout(()=>{button.innerHTML='<i class="fas fa-copy"></i> Copy'},2000);
+    });
+}
 let lastScroll=0;const nav=document.querySelector('nav');window.addEventListener('scroll',()=>{const c=window.scrollY;nav.style.transform=c>lastScroll&&c>100?'translateY(-100%)':'translateY(0)';lastScroll=c},{passive:true});
 
 /* Demo Carousel */
